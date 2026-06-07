@@ -1,28 +1,29 @@
 @import "tailwindcss";
 
 /* =============================================
-   ORGANIC ROOTS — Design System
+   ORGANIC ROOTS — Vanyabhumi-Inspired Design System
    ============================================= */
 
 @theme inline {
-  --color-primary: #1B5E20;
-  --color-primary-light: #2E7D32;
-  --color-secondary: #2E7D32;
-  --color-secondary-light: #A5D6A7;
-  --color-accent: #D4A017;
-  --color-accent-light: #E0B832;
-  --color-background: #FAF8F2;
-  --color-background-alt: #F5F0E6;
-  --color-background-dark: #EDE7DC;
-  --color-text: #2C3E35;
-  --color-text-light: #5A6B60;
-  --color-text-muted: #8A9E93;
-  --color-border: #D9D0C4;
-  --color-border-light: #E8E0D6;
-  --color-sage: #C8E6C9;
-  --color-light-green: #A5D6A7;
-  --color-cream: #FAF8F2;
-  --color-warm-beige: #F5F0E6;
+  --color-primary: #0A3D2E;
+  --color-primary-light: #145A3E;
+  --color-secondary: #2D6A4F;
+  --color-secondary-light: #95D5B2;
+  --color-accent: #C9953C;
+  --color-accent-light: #DDB45A;
+  --color-background: #FAF7F2;
+  --color-background-alt: #F5F0E8;
+  --color-background-dark: #EDE7DB;
+  --color-text: #1B2D24;
+  --color-text-light: #4A6456;
+  --color-text-muted: #7C9A86;
+  --color-border: #D6CEC1;
+  --color-border-light: #E5DED3;
+  --color-sage: #B7D9BE;
+  --color-light-green: #95D5B2;
+  --color-cream: #FAF7F2;
+  --color-warm-beige: #F5F0E8;
+  --color-trace: #E8DCC8;
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
@@ -43,7 +44,7 @@
 
   body {
     font-family: var(--font-sans);
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.7;
     color: var(--color-text);
     background-color: var(--color-background);
@@ -73,7 +74,7 @@
 
 /* ----- UTILITY CLASSES ----- */
 .container-site {
-  max-width: 1400px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -89,14 +90,14 @@
 }
 
 .section-padding {
-  padding-top: 120px;
-  padding-bottom: 120px;
+  padding-top: 100px;
+  padding-bottom: 100px;
 }
 @media (max-width: 1024px) {
-  .section-padding { padding-top: 90px; padding-bottom: 90px; }
+  .section-padding { padding-top: 80px; padding-bottom: 80px; }
 }
 @media (max-width: 768px) {
-  .section-padding { padding-top: 70px; padding-bottom: 70px; }
+  .section-padding { padding-top: 60px; padding-bottom: 60px; }
 }
 
 /* ----- ANIMATIONS ----- */
@@ -116,7 +117,6 @@
   50% { transform: translateX(-50%) translateY(8px); }
 }
 
-/* ----- NATURE ANIMATIONS ----- */
 /* Leaf sway in breeze */
 @keyframes leafSway {
   0%, 100% { transform: rotate(-2deg) scale(1); }
@@ -131,25 +131,17 @@
   50% { transform: scale(1.03); opacity: 0.8; }
 }
 
-/* Organic blob shape morphing */
-@keyframes blobMorph {
-  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-  25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
-  50% { border-radius: 40% 60% 30% 70% / 40% 50% 60% 50%; }
-  75% { border-radius: 60% 40% 70% 30% / 30% 60% 40% 70%; }
+/* Grow from soil */
+@keyframes growFromSoil {
+  0% { transform: translateY(20px) scaleY(0.5); opacity: 0; }
+  60% { transform: translateY(-5px) scaleY(1.05); opacity: 1; }
+  100% { transform: translateY(0) scaleY(1); opacity: 1; }
 }
 
 /* Soil texture reveal */
 @keyframes soilReveal {
   0% { opacity: 0; transform: scale(0.95) rotate(-1deg); }
   100% { opacity: 1; transform: scale(1) rotate(0deg); }
-}
-
-/* Grow from soil */
-@keyframes growFromSoil {
-  0% { transform: translateY(20px) scaleY(0.5); opacity: 0; }
-  60% { transform: translateY(-5px) scaleY(1.05); opacity: 1; }
-  100% { transform: translateY(0) scaleY(1); opacity: 1; }
 }
 
 /* Sunlight shimmer across gold */
@@ -164,112 +156,58 @@
   50% { opacity: 0.25; transform: scale(1.02); }
 }
 
-/* Vine growth animation */
-@keyframes vineGrow {
-  0% { transform: scaleY(0); opacity: 0; }
-  100% { transform: scaleY(1); opacity: 1; }
+/* Organic blob shape morphing */
+@keyframes blobMorph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  50% { border-radius: 40% 60% 30% 70% / 40% 50% 60% 50%; }
+  75% { border-radius: 60% 40% 70% 30% / 30% 60% 40% 70%; }
 }
 
-/* Soft botanical reveal */
-@keyframes botanicalReveal {
-  0% { opacity: 0; transform: scale(0.8) rotate(-5deg); }
-  100% { opacity: 1; transform: scale(1) rotate(0deg); }
-}
-
-/* ----- ORGANIC UTILITY CLASSES ----- */
-.leaf-sway { animation: leafSway 4s ease-in-out infinite; }
-.gentle-pulse { animation: gentlePulse 3s ease-in-out infinite; }
-.grow-in { animation: growFromSoil 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
-.sun-glow { animation: sunGlow 6s ease-in-out infinite; }
-.botanical-reveal { animation: botanicalReveal 1s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
-
-/* Hover lift with organic glow */
+/* ----- CARD STYLES ----- */
 .card-organic {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: 20px;
+  border-radius: 16px;
+  overflow: hidden;
 }
 .card-organic:hover {
-  transform: translateY(-6px) scale(1.01);
-  box-shadow: 0 16px 48px rgba(27, 94, 32, 0.12), 0 8px 20px rgba(212, 160, 23, 0.06);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(10, 61, 46, 0.08), 0 4px 16px rgba(201, 149, 60, 0.04);
 }
 
-/* Card with organic border accent */
-.card-nature {
-  position: relative;
-  border: 1px solid rgba(165, 214, 167, 0.15);
+/* Traceability badge */
+.trace-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: var(--color-trace);
+  padding: 3px 10px;
+  border-radius: 100px;
 }
-.card-nature::before {
+
+/* Section label */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  margin-bottom: 12px;
+}
+.section-label::before,
+.section-label::after {
   content: '';
-  position: absolute;
-  top: -1px;
-  left: 2rem;
-  right: 2rem;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(165, 214, 167, 0.4), transparent);
-  border-radius: 2px;
-}
-
-/* Sunlight overlay effect */
-.sunlight-overlay {
-  position: relative;
-}
-.sunlight-overlay::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 30% 20%, rgba(212, 160, 23, 0.03) 0%, transparent 60%);
-  pointer-events: none;
-}
-
-/* Soil-inspired gradient backgrounds */
-.bg-soil {
-  background: linear-gradient(180deg, 
-    var(--color-background) 0%, 
-    var(--color-background-alt) 30%, 
-    var(--color-background-dark) 60%, 
-    var(--color-border) 100%
-  );
-}
-
-.bg-organic-radial {
-  background: 
-    radial-gradient(ellipse at 50% 0%, rgba(165, 214, 167, 0.03) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 100%, rgba(212, 160, 23, 0.02) 0%, transparent 50%),
-    radial-gradient(ellipse at 20% 50%, rgba(200, 230, 201, 0.02) 0%, transparent 40%);
-}
-
-.bg-sunlight {
-  background: 
-    radial-gradient(ellipse at 70% 20%, rgba(255, 220, 150, 0.04) 0%, transparent 50%),
-    radial-gradient(ellipse at 30% 80%, rgba(200, 230, 201, 0.03) 0%, transparent 40%);
-}
-
-/* Decorative leaf corner accent */
-.leaf-corner {
-  position: absolute;
-  width: 40px;
-  height: 40px;
-  pointer-events: none;
-  opacity: 0.08;
-}
-.leaf-corner-tl { top: 0; left: 0; }
-.leaf-corner-tr { top: 0; right: 0; transform: scaleX(-1); }
-.leaf-corner-bl { bottom: 0; left: 0; transform: scaleY(-1); }
-.leaf-corner-br { bottom: 0; right: 0; transform: scale(-1, -1); }
-
-/* Vine accent divider */
-.vine-divider {
-  height: 2px;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    rgba(165, 214, 167, 0.2) 20%, 
-    rgba(165, 214, 167, 0.3) 50%, 
-    rgba(165, 214, 167, 0.2) 80%, 
-    transparent 100%
-  );
-  margin: 1.5rem auto;
-  max-width: 200px;
-  border-radius: 2px;
+  width: 24px;
+  height: 1px;
+  background: var(--color-secondary);
 }
 
 /* Organic blob decorative shape */

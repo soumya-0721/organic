@@ -1,22 +1,28 @@
 import Link from "next/link";
 
-const quickLinks = [
-  { label: "About Us", href: "/about" },
-  { label: "Our Farms", href: "/farm" },
-  { label: "Blog", href: "/blog" },
-  { label: "Shop All", href: "/products" },
-  { label: "Contact", href: "/contact" },
-  { label: "Recipes", href: "/recipes" },
-];
-
-const categories = [
-  { label: "Pure Honey", href: "/categories/pure-honey" },
-  { label: "Cold Pressed Oils", href: "/categories/cold-pressed-oils" },
-  { label: "Organic Millets", href: "/categories/organic-millets" },
-  { label: "Farm Spices", href: "/categories/farm-fresh-spices" },
-  { label: "Gift Boxes", href: "/products" },
-  { label: "All Products", href: "/products" },
-];
+const footerLinks = {
+  shop: [
+    { label: "All Products", href: "/products" },
+    { label: "Pure Honey", href: "/categories/pure-honey" },
+    { label: "Cold Pressed Oils", href: "/categories/cold-pressed-oils" },
+    { label: "Organic Millets", href: "/categories/organic-millets" },
+    { label: "Farm Fresh Spices", href: "/categories/farm-fresh-spices" },
+  ],
+  company: [
+    { label: "About Us", href: "/about" },
+    { label: "Our Farm", href: "/farm" },
+    { label: "Blog", href: "/blog" },
+    { label: "Recipes", href: "/recipes" },
+    { label: "Contact", href: "/contact" },
+  ],
+  support: [
+    { label: "Shipping Policy", href: "/contact" },
+    { label: "Returns & Exchanges", href: "/contact" },
+    { label: "Privacy Policy", href: "/about" },
+    { label: "Terms of Service", href: "/contact" },
+    { label: "FAQ", href: "/contact" },
+  ],
+};
 
 const socialIcons = [
   {
@@ -39,34 +45,32 @@ const socialIcons = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0A1F12] text-white/65 pt-20 pb-0 relative overflow-hidden">
-      {/* Subtle top vine accent */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--color-light-green)]/20 to-transparent" />
-
+    <footer className="bg-[#0A1F12] text-white/60 pt-16 pb-0 relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--color-light-green)]/15 to-transparent" />
       <div className="container-site relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr] gap-12 pb-15 border-b border-white/5">
+        <div className="grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-10 pb-12 border-b border-white/5">
           {/* Brand */}
-          <div className="md:col-span-2 lg:col-span-1">
+          <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="w-9 h-9 flex items-center justify-center bg-[var(--color-light-green)]/20 text-[var(--color-light-green)] rounded-full text-base backdrop-blur-sm">
+              <span className="w-8 h-8 flex items-center justify-center bg-[var(--color-light-green)]/15 text-[var(--color-light-green)] rounded-lg text-sm backdrop-blur-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
                 </svg>
               </span>
-              <span className="font-serif text-xl font-semibold text-white tracking-tight">Organic Roots</span>
+              <span className="font-serif text-lg font-semibold text-white tracking-tight">Organic Roots</span>
             </Link>
-            <p className="text-sm text-white/45 leading-relaxed mt-5 max-w-72">
-              Organic Roots is a family-owned organic farm and lifestyle brand dedicated to bringing nature&apos;s purest bounty from our soil to your soul. Since 2024.
+            <p className="text-sm text-white/40 leading-relaxed mt-4 max-w-xs">
+              We believe in radical honesty. Every product you buy from us has a fully traceable supply chain — from farm to fork.
             </p>
-            <div className="flex gap-3 mt-6">
+            <div className="flex gap-2.5 mt-5">
               {socialIcons.map((social) => (
                 <a
                   key={social.label}
                   href="#"
                   aria-label={social.label}
-                  className="w-10 h-10 flex items-center justify-center rounded-full border border-white/10 text-white/45 text-sm hover:border-[var(--color-light-green)]/40 hover:text-[var(--color-light-green)] hover:bg-[var(--color-light-green)]/8 transition-all duration-400"
+                  className="w-9 h-9 flex items-center justify-center rounded-lg border border-white/10 text-white/35 text-sm hover:border-[var(--color-light-green)]/30 hover:text-[var(--color-light-green)] hover:bg-[var(--color-light-green)]/8 transition-all duration-400"
                 >
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5">
                     <path d={social.path} />
                   </svg>
                 </a>
@@ -74,17 +78,16 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Shop */}
           <div>
-            <h4 className="font-serif text-base font-medium text-white/80 mb-5 tracking-wide">Quick Links</h4>
-            <ul className="space-y-3">
-              {quickLinks.map((link) => (
+            <h4 className="font-serif text-sm font-semibold text-white/80 mb-4">Shop</h4>
+            <ul className="space-y-2.5">
+              {footerLinks.shop.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/45 hover:text-[var(--color-light-green)] inline-flex items-center transition-all duration-300 group"
+                    className="text-sm text-white/40 hover:text-[var(--color-light-green)] transition-all duration-300"
                   >
-                    <span className="w-0 group-hover:w-2 h-px bg-[var(--color-light-green)] transition-all duration-300 mr-0 group-hover:mr-2 opacity-0 group-hover:opacity-100" />
                     {link.label}
                   </Link>
                 </li>
@@ -92,18 +95,17 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Categories */}
+          {/* Company */}
           <div>
-            <h4 className="font-serif text-base font-medium text-white/80 mb-5 tracking-wide">Categories</h4>
-            <ul className="space-y-3">
-              {categories.map((cat) => (
-                <li key={cat.label}>
+            <h4 className="font-serif text-sm font-semibold text-white/80 mb-4">Company</h4>
+            <ul className="space-y-2.5">
+              {footerLinks.company.map((link) => (
+                <li key={link.label}>
                   <Link
-                    href={cat.href}
-                    className="text-sm text-white/45 hover:text-[var(--color-light-green)] inline-flex items-center transition-all duration-300 group"
+                    href={link.href}
+                    className="text-sm text-white/40 hover:text-[var(--color-light-green)] transition-all duration-300"
                   >
-                    <span className="w-0 group-hover:w-2 h-px bg-[var(--color-light-green)] transition-all duration-300 mr-0 group-hover:mr-2 opacity-0 group-hover:opacity-100" />
-                    {cat.label}
+                    {link.label}
                   </Link>
                 </li>
               ))}
@@ -112,61 +114,37 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-serif text-base font-medium text-white/80 mb-5 tracking-wide">Get in Touch</h4>
-            <ul className="space-y-3">
+            <h4 className="font-serif text-sm font-semibold text-white/80 mb-4">Contact</h4>
+            <ul className="space-y-2.5">
               <li>
-                <a
-                  href="mailto:hello@organicroots.com"
-                  className="text-sm text-white/45 hover:text-[var(--color-light-green)] inline-flex items-center gap-2.5 transition-all duration-300"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-[var(--color-light-green)]/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
+                <a href="mailto:hello@organicroots.com" className="text-sm text-white/40 hover:text-[var(--color-light-green)] transition-all duration-300">
                   hello@organicroots.com
                 </a>
               </li>
               <li>
-                <a
-                  href="tel:+18005551234"
-                  className="text-sm text-white/45 hover:text-[var(--color-light-green)] inline-flex items-center gap-2.5 transition-all duration-300"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-[var(--color-light-green)]/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
+                <a href="tel:+18005551234" className="text-sm text-white/40 hover:text-[var(--color-light-green)] transition-all duration-300">
                   (800) 555-1234
                 </a>
               </li>
-              <li>
-                <span className="text-sm text-white/45 inline-flex items-start gap-2.5">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-[var(--color-light-green)]/60 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                  <span>1247 Harvest Lane<br />Sonoma, CA 95476</span>
-                </span>
+              <li className="text-sm text-white/40 leading-relaxed">
+                1247 Harvest Lane<br />Sonoma, CA 95476
+              </li>
+              <li className="pt-2">
+                <span className="text-xs text-white/30">Mon–Sat: 8 AM – 6 PM<br />Sun: 9 AM – 3 PM</span>
               </li>
             </ul>
-            <div className="mt-5 pt-5 border-t border-white/5">
-              <p className="text-xs text-white/35 leading-relaxed">
-                <span className="text-white/50">Farm Store Hours</span>
-                <br />Mon–Sat: 8 AM – 6 PM<br />Sunday: 9 AM – 3 PM
-              </p>
-            </div>
           </div>
         </div>
 
         {/* Bottom */}
-        <div className="flex flex-col md:flex-row justify-between items-center py-6 text-xs text-white/30 gap-3">
-          <p>&copy; 2024 Organic Roots. All rights reserved. Crafted with nature in mind.</p>
-          <div className="flex gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-center py-6 text-xs text-white/25 gap-3">
+          <p>&copy; 2024 Organic Roots. All rights reserved.</p>
+          <div className="flex gap-5">
             <Link href="/about" className="hover:text-[var(--color-sage)] transition-colors duration-300">
               Privacy Policy
             </Link>
             <Link href="/contact" className="hover:text-[var(--color-sage)] transition-colors duration-300">
               Terms of Service
-            </Link>
-            <Link href="/contact" className="hover:text-[var(--color-sage)] transition-colors duration-300">
-              Shipping Policy
             </Link>
           </div>
         </div>
